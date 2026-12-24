@@ -260,3 +260,140 @@ The core application has been tested for:
 **FIMGuard — Monitor. Detect. Protect.**
 
 Developed as an academic cybersecurity project.
+
+---
+
+## FIMGuard Web Application
+
+FIMGuard also provides a browser-based interface powered by
+Apache and Bash CGI.
+
+### Web Application Features
+
+- Interactive file integrity dashboard
+- SHA-256 baseline creation
+- On-demand integrity scanning
+- Added, modified, missing and unchanged file statistics
+- Live Bash output console
+- Automatic TXT and CSV report generation
+- Report history and download functionality
+- Security recommendations
+- Animated landing page
+
+### Web Architecture
+
+```text
+Browser Interface
+       |
+       v
+Apache Web Server
+       |
+       v
+Bash CGI Backend
+       |
+       v
+FIMGuard Core Engine
+       |
+       +-- SHA-256 Baseline
+       +-- Integrity Comparison
+       +-- Report Generation
+```
+
+### Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Bash | Core application and CGI backend |
+| SHA-256 | File integrity verification |
+| Linux Utilities | File operations and processing |
+| Apache | Local web server |
+| HTML | Website structure |
+| CSS | Website styling |
+| JavaScript | Browser interface and backend communication |
+| TXT and CSV | Integrity reports |
+| GitHub Pages | Public project showcase |
+
+All file integrity monitoring, comparison and report generation
+logic is implemented using Bash and standard Linux utilities.
+
+### Web Installation
+
+Requirements:
+
+- Ubuntu Linux or Ubuntu through WSL
+- Bash
+- Apache2
+- Standard Linux utilities
+- Administrator privileges
+
+Install Apache if required:
+
+```bash
+sudo apt update
+sudo apt install apache2
+```
+
+Clone the repository:
+
+```bash
+git clone https://github.com/saanika-12/FIMGuard.git
+cd FIMGuard
+```
+
+Review and execute the installer on a fresh environment:
+
+```bash
+sudo bash setup-web.sh
+```
+
+The installer refuses to overwrite an existing FIMGuard
+installation. Fresh-environment installation testing is pending.
+
+### Local Application
+
+Homepage:
+
+http://localhost/fimguard/
+
+Dashboard:
+
+http://localhost/fimguard/dashboard/
+
+### Demonstration Results
+
+| Test Scenario | Added | Modified | Missing | Unchanged |
+|---|---:|---:|---:|---:|
+| Original files | 0 | 0 | 0 | 6 |
+| Simulated tampering | 1 | 1 | 1 | 4 |
+| Restored files | 0 | 0 | 0 | 6 |
+
+### Security Considerations
+
+- Dedicated demonstration directory
+- SHA-256 baseline manifests
+- Restricted report permissions
+- Existing web baseline preservation
+- Report filename validation
+- Rejection of symbolic links by the report download interface
+- Local CGI access configuration
+
+The web backend is intended for local educational demonstrations.
+It has not undergone comprehensive production security testing.
+
+### Public Project Showcase
+
+https://saanika-12.github.io/FIMGuard/
+
+The public GitHub Pages website is a static project showcase.
+The functional Bash backend requires a local Apache installation.
+
+### Future Enhancements
+
+- Secure remote deployment
+- User authentication and access control
+- Scheduled integrity monitoring
+- Email notifications
+- Graphical report analytics
+- Configurable monitoring directories
+- Digitally signed baseline manifests
+

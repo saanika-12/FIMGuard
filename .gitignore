@@ -43,3 +43,9 @@ Desktop.ini
 # Editor configurations
 .vscode/
 .idea/
+
+# Website development files
+/website/dashboard/index.cleaned.html
+/website/dashboard/index.updated.html
+/website/index.md
+/index.html
