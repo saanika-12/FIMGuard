@@ -1,0 +1,45 @@
+# FIMGuard - Git Ignore Configuration
+
+# Development backups
+*.bak
+*.backup
+*.swp
+*~
+
+# Archives
+*.zip
+
+# Generated baseline manifests
+/manifests/*
+!/manifests/.gitkeep
+
+# Generated scan reports
+/reports/*
+!/reports/.gitkeep
+
+# Local testing directories
+/access_test/
+/empty_test/
+/empty_integration_test/
+/integration_test/
+/permission_test/
+/test_files/
+
+# Temporary files
+*.tmp
+.fimguard.*
+
+# Windows metadata
+*:Zone.Identifier
+Thumbs.db
+Desktop.ini
+
+# Environment files and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Editor configurations
+.vscode/
+.idea/
